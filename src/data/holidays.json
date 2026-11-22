@@ -662,5 +662,213 @@
       "en": "Christmas Day"
     },
     "is_joint": false
+  },
+  {
+    "date": "2027-01-01",
+    "name": {
+      "id": "Tahun Baru 2027 Masehi",
+      "en": "New Year's Day 2027"
+    },
+    "is_joint": false
+  },
+  {
+    "date": "2027-01-05",
+    "name": {
+      "id": "Isra Mikraj Nabi Muhammad S.A.W. 1448 Hijriah",
+      "en": "Ascension of Prophet Muhammad S.A.W. 1448 H"
+    },
+    "is_joint": false
+  },
+  {
+    "date": "2027-02-05",
+    "name": {
+      "id": "Cuti Bersama Tahun Baru Imlek 2578 Kongzili",
+      "en": "Chinese New Year 2578 Joint Holiday"
+    },
+    "is_joint": true
+  },
+  {
+    "date": "2027-02-06",
+    "name": {
+      "id": "Tahun Baru Imlek 2578 Kongzili",
+      "en": "Chinese New Year 2578"
+    },
+    "is_joint": false
+  },
+  {
+    "date": "2027-03-08",
+    "name": {
+      "id": "Hari Suci Nyepi (Tahun Baru Saka 1949)",
+      "en": "Nyepi (Balinese Day of Silence 1949 Saka)"
+    },
+    "is_joint": false
+  },
+  {
+    "date": "2027-03-09",
+    "name": {
+      "id": "Cuti Bersama Idul Fitri 1448 Hijriah",
+      "en": "Eid al-Fitr 1448 H Joint Holiday"
+    },
+    "is_joint": true
+  },
+  {
+    "date": "2027-03-10",
+    "name": {
+      "id": "Idul Fitri 1448 Hijriah",
+      "en": "Eid al-Fitr 1448 H"
+    },
+    "is_joint": false
+  },
+  {
+    "date": "2027-03-11",
+    "name": {
+      "id": "Idul Fitri 1448 Hijriah",
+      "en": "Eid al-Fitr 1448 H"
+    },
+    "is_joint": false
+  },
+  {
+    "date": "2027-03-12",
+    "name": {
+      "id": "Cuti Bersama Idul Fitri 1448 Hijriah",
+      "en": "Eid al-Fitr 1448 H Joint Holiday"
+    },
+    "is_joint": true
+  },
+  {
+    "date": "2027-03-15",
+    "name": {
+      "id": "Cuti Bersama Idul Fitri 1448 Hijriah",
+      "en": "Eid al-Fitr 1448 H Joint Holiday"
+    },
+    "is_joint": true
+  },
+  {
+    "date": "2027-03-25",
+    "name": {
+      "id": "Cuti Bersama Wafat Yesus Kristus",
+      "en": "Good Friday Joint Holiday"
+    },
+    "is_joint": true
+  },
+  {
+    "date": "2027-03-26",
+    "name": {
+      "id": "Wafat Yesus Kristus",
+      "en": "Good Friday"
+    },
+    "is_joint": false
+  },
+  {
+    "date": "2027-03-28",
+    "name": {
+      "id": "Kebangkitan Yesus Kristus (Paskah)",
+      "en": "Easter Sunday"
+    },
+    "is_joint": false
+  },
+  {
+    "date": "2027-05-01",
+    "name": {
+      "id": "Hari Buruh Internasional",
+      "en": "International Labor Day"
+    },
+    "is_joint": false
+  },
+  {
+    "date": "2027-05-06",
+    "name": {
+      "id": "Kenaikan Yesus Kristus",
+      "en": "Ascension Day"
+    },
+    "is_joint": false
+  },
+  {
+    "date": "2027-05-17",
+    "name": {
+      "id": "Idul Adha 1448 Hijriah",
+      "en": "Eid al-Adha 1448 H"
+    },
+    "is_joint": false
+  },
+  {
+    "date": "2027-05-18",
+    "name": {
+      "id": "Cuti Bersama Idul Adha 1448 Hijriah",
+      "en": "Eid al-Adha 1448 H Joint Holiday"
+    },
+    "is_joint": true
+  },
+  {
+    "date": "2027-05-19",
+    "name": {
+      "id": "Cuti Bersama Hari Raya Waisak 2571 BE",
+      "en": "Vesak Day 2571 BE Joint Holiday"
+    },
+    "is_joint": true
+  },
+  {
+    "date": "2027-05-20",
+    "name": {
+      "id": "Hari Raya Waisak 2571 BE",
+      "en": "Vesak Day 2571 BE"
+    },
+    "is_joint": false
+  },
+  {
+    "date": "2027-06-01",
+    "name": {
+      "id": "Hari Lahir Pancasila",
+      "en": "Pancasila Day"
+    },
+    "is_joint": false
+  },
+  {
+    "date": "2027-06-06",
+    "name": {
+      "id": "1 Muharam Tahun Baru Islam 1449 Hijriah",
+      "en": "Islamic New Year 1449 H"
+    },
+    "is_joint": false
+  },
+  {
+    "date": "2027-08-15",
+    "name": {
+      "id": "Maulid Nabi Muhammad S.A.W.",
+      "en": "Birth of Prophet Muhammad S.A.W."
+    },
+    "is_joint": false
+  },
+  {
+    "date": "2027-08-17",
+    "name": {
+      "id": "Proklamasi Kemerdekaan",
+      "en": "Independence Day"
+    },
+    "is_joint": false
+  },
+  {
+    "date": "2027-12-24",
+    "name": {
+      "id": "Cuti Bersama Kelahiran Yesus Kristus",
+      "en": "Christmas Joint Holiday"
+    },
+    "is_joint": true
+  },
+  {
+    "date": "2027-12-25",
+    "name": {
+      "id": "Kelahiran Yesus Kristus",
+      "en": "Christmas Day"
+    },
+    "is_joint": false
+  },
+  {
+    "date": "2027-12-26",
+    "name": {
+      "id": "Isra Mikraj Nabi Muhammad S.A.W. 1449 Hijriah",
+      "en": "Ascension of Prophet Muhammad S.A.W. 1449 H"
+    },
+    "is_joint": false
   }
 ]
