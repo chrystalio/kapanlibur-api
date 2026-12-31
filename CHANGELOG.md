@@ -9,6 +9,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Released]
 
+## v1.3.0 (2026-12-31)
+
+### Added
+
+- Indonesian holiday data for 2027
+- Jest test suite covering leave suggestion rules and the suggestions controller
+
+### Fixed
+
+- Leave suggestions now detect Monday, Tuesday and Wednesday holidays that sit next to a weekend (0-leave 3-day weekend, 1-leave 4-day weekend, 2-leave 5-day weekend)
+- Holiday bridges are now suggested whenever the gap requires at most 2 leave days, regardless of the calendar gap (e.g. `2027-01-01` to `2027-01-05` with leave on `2027-01-04`: 1 leave day for 5 days off)
+- Overlapping leave suggestions are deduplicated: a suggestion is dropped when another covers its full period with the same or fewer leave days
+- `GET /v1/holidays/suggestions` now only returns upcoming periods (WIB) and, when `year` is omitted, falls back to next year if the current year has no upcoming suggestions left
+
 ## v1.2.3 (2026-03-19)
 
 ### Fixed
