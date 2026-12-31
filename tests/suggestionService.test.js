@@ -1,4 +1,4 @@
-const { isHolidayNearWeekend, generateSuggestions } = require('../src/services/suggestionService');
+const { isHolidayNearWeekend, generateSuggestions, findHolidayBridges } = require('../src/services/suggestionService');
 
 describe('isHolidayNearWeekend', () => {
     describe('Thursday (dayOfWeek === 4)', () => {
@@ -99,5 +99,68 @@ describe('generateSuggestions for 2026', () => {
         // 2024-05-09 is a Thursday (Ascension Day)
         const thu = suggestions.filter(s => s.holiday.date === '2024-05-09');
         expect(thu.length).toBeGreaterThan(0);
+    });
+});
+
+describe('findHolidayBridges', () => {
+    test('bridges a gap of 4 days when only one workday sits between holidays', () => {
+        const bridges = findHolidayBridges([
+            { date: '2027-01-01' },
+            { date: '2027-01-05' }
+        ]);
+        expect(bridges).toEqual([{
+            from: '2027-01-01',
+            to: '2027-01-05',
+            gapDays: 4,
+            bridgeDates: ['2027-01-04'],
+            leaveDaysRequired: 1
+        }]);
+    });
+
+    test('does not bridge when leave cost exceeds 2 workdays', () => {
+        const bridges = findHolidayBridges([
+            { date: '2027-05-01' },
+            { date: '2027-05-06' }
+        ]);
+        expect(bridges).toEqual([]);
+    });
+});
+
+describe('generateSuggestions for 2027', () => {
+    test('suggests 1 leave day for 5 days off across 2027-01-01 and 2027-01-05', () => {
+        const suggestions = generateSuggestions(2027, 5, 'en');
+        const bridge = suggestions.find(s =>
+            s.holiday.date === '2027-01-01' &&
+            s.period.end === '2027-01-05'
+        );
+        expect(bridge).toBeDefined();
+        expect(bridge.suggested_leave_dates).toEqual(['2027-01-04']);
+        expect(bridge.leave_days_required).toBe(1);
+        expect(bridge.total_days_off).toBe(5);
+    });
+
+    test('keeps only the dominating 5-day suggestion for 2027-01-04', () => {
+        const suggestions = generateSuggestions(2027, 5, 'en');
+        const forJan4 = suggestions.filter(s => s.suggested_leave_dates.includes('2027-01-04'));
+        expect(forJan4).toHaveLength(1);
+        expect(forJan4[0].total_days_off).toBe(5);
+    });
+});
+
+describe('overlapping suggestion dedupe', () => {
+    test('drops identical duplicate suggestions (2026-05-29 weekend vs bridge)', () => {
+        const suggestions = generateSuggestions(2026, 5, 'en');
+        const overlaps = suggestions.filter(s => s.suggested_leave_dates.includes('2026-05-29'));
+        expect(overlaps).toHaveLength(1);
+    });
+
+    test('drops bridge duplicating the Wednesday rule (2024-02-14)', () => {
+        const suggestions = generateSuggestions(2024, 5, 'en');
+        const overlaps = suggestions.filter(s =>
+            s.suggested_leave_dates.includes('2024-02-12') &&
+            s.suggested_leave_dates.includes('2024-02-13')
+        );
+        expect(overlaps).toHaveLength(1);
+        expect(overlaps[0].holiday.date).toBe('2024-02-14');
     });
 });

@@ -63,13 +63,38 @@ const generateSuggestions = (year = new Date().getFullYear(), maxLeaveDays = 5, 
         });
     }
 
-    suggestions.sort((a, b) => {
+    const deduped = filterOverlappingSuggestions(suggestions);
+
+    deduped.sort((a, b) => {
         const efficiencyA = a.total_days_off / a.leave_days_required;
         const efficiencyB = b.total_days_off / b.leave_days_required;
         return efficiencyB - efficiencyA;
     });
 
-    return suggestions.filter(s => s.leave_days_required <= maxLeaveDays);
+    return deduped.filter(s => s.leave_days_required <= maxLeaveDays);
+}
+
+const filterOverlappingSuggestions = (suggestions) => {
+    const samePeriod = (a, b) => a.period.start === b.period.start && a.period.end === b.period.end;
+    const sameLeaveDates = (a, b) => a.length === b.length && a.every(d => b.includes(d));
+
+    return suggestions.filter((suggestion, i) => !suggestions.some((other, j) => {
+        if (i === j) return false;
+
+        const periodCovers = other.period.start <= suggestion.period.start &&
+            other.period.end >= suggestion.period.end;
+        const leaveCovers = suggestion.suggested_leave_dates.every(d =>
+            other.suggested_leave_dates.includes(d));
+
+        if (!periodCovers || !leaveCovers) return false;
+        if (other.leave_days_required > suggestion.leave_days_required) return false;
+
+        const identical = samePeriod(suggestion, other) &&
+            sameLeaveDates(suggestion.suggested_leave_dates, other.suggested_leave_dates);
+
+        // Identical suggestions: keep the first one, drop the rest.
+        return identical ? j < i : true;
+    }));
 }
 
 const isHolidayNearWeekend = (holiday, lang = 'id') => {
@@ -188,7 +213,7 @@ const findHolidayBridges = (holidays) => {
         const next = parseDate(holidays[i + 1].date);
         const gap = daysBetween(current, next);
 
-        if (gap >= 1 && gap <= 3) {
+        if (gap >= 1) {
             const bridgeDates = [];
             let actualLeaveDays = 0;
 
@@ -201,8 +226,9 @@ const findHolidayBridges = (holidays) => {
                 }
             }
 
-            // Only include if there are actual work days to take off
-            if (actualLeaveDays > 0) {
+            // Only include if there are actual work days to take off, and the
+            // bridge cost stays within 2 leave days (same max as a Wednesday).
+            if (actualLeaveDays > 0 && actualLeaveDays <= 2) {
                 bridges.push({
                     from: holidays[i].date,
                     to: holidays[i + 1].date,
