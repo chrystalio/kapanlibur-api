@@ -1,6 +1,12 @@
 const { loadHolidays } = require('../utils/dataParser');
 const { tSuggestion } = require('../utils/translator');
-const { formatDate, parseDate, daysBetween, getDayName, isWeekend } = require('../utils/dateHelpers');
+const { formatDate, parseDate, daysBetween, getDayName, isWeekend, getLongDateName } = require('../utils/dateHelpers');
+
+const formatLeaveDates = (dates, language) => {
+    const formatted = dates.map(date => getLongDateName(date, language));
+    if (formatted.length <= 1) return formatted[0] || '';
+    return formatted.join(language === 'en' ? ' and ' : ' dan ');
+}
 
 const generateSuggestions = (year = new Date().getFullYear(), maxLeaveDays = 5, lang = 'id') => {
     const language = lang || 'id';
@@ -56,6 +62,7 @@ const generateSuggestions = (year = new Date().getFullYear(), maxLeaveDays = 5, 
             period: { start: bridge.from, end: bridge.to },
             reason: tSuggestion('bridge_between_holidays', language, {
                 days: bridge.leaveDaysRequired,
+                leave_dates: formatLeaveDates(bridge.bridgeDates, language),
                 holiday1: fromHoliday.name[language] || fromHoliday.name['id'],
                 holiday2: toHoliday.name[language] || toHoliday.name['id'],
                 total: bridge.gapDays + 1

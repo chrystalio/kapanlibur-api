@@ -33,6 +33,18 @@ const getDayName = (dateInput, lang = 'id') => {
     return date.toLocaleDateString(lang, { timeZone: 'Asia/Jakarta', weekday: 'long' });
 }
 
+const getLongDateName = (dateString, lang = 'id') => {
+    const [year, month, day] = dateString.split('-').map(Number);
+    const date = new Date(Date.UTC(year, month - 1, day, 12));
+    return date.toLocaleDateString(lang, {
+        timeZone: 'Asia/Jakarta',
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+    });
+}
+
 const getDayNameIndonesian = (date) => {
     return getDayName(date, 'id');
 }
@@ -47,4 +59,4 @@ const parseDate = (dateString) => {
     return new Date(year, month - 1, day);
 }
 
-module.exports = { formatDate, isWeekend, getDayName, getDayNameIndonesian, daysBetween, parseDate, getTodayWIB };
+module.exports = { formatDate, isWeekend, getDayName, getDayNameIndonesian, daysBetween, parseDate, getTodayWIB, getLongDateName };

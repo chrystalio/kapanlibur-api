@@ -137,6 +137,16 @@ describe('generateSuggestions for 2027', () => {
         expect(bridge.suggested_leave_dates).toEqual(['2027-01-04']);
         expect(bridge.leave_days_required).toBe(1);
         expect(bridge.total_days_off).toBe(5);
+        expect(bridge.reason).toContain('Monday, January 4, 2027');
+    });
+
+    test('bridge reason includes the leave date in Indonesian', () => {
+        const suggestions = generateSuggestions(2027, 5, 'id');
+        const bridge = suggestions.find(s =>
+            s.holiday.date === '2027-01-01' &&
+            s.period.end === '2027-01-05'
+        );
+        expect(bridge.reason).toContain('Senin, 4 Januari 2027');
     });
 
     test('keeps only the dominating 5-day suggestion for 2027-01-04', () => {

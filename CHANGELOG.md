@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Released]
 
+## v1.3.1 (2026-12-31)
+
+### Fixed
+
+- Bridge leave suggestion reasons now include the exact leave date(s), e.g. `Ambil cuti 1 hari pada Senin, 4 Januari 2027 di antara ... untuk liburan 5 hari`, in both `id` and `en`
+
 ## v1.3.0 (2026-12-31)
 
 ### Added

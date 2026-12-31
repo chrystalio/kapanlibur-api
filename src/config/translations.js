@@ -71,8 +71,8 @@ const translations = {
         id: "Hari libur jatuh pada Rabu, ambil cuti Senin dan Selasa untuk liburan 5 hari"
       },
       bridge_between_holidays: {
-        en: "Take {days} day(s) off to bridge between {holiday1} and {holiday2} for a {total}-day break",
-        id: "Ambil cuti {days} hari di antara {holiday1} dan {holiday2} untuk liburan {total} hari"
+        en: "Take {days} day(s) off on {leave_dates} to bridge between {holiday1} and {holiday2} for a {total}-day break",
+        id: "Ambil cuti {days} hari pada {leave_dates} di antara {holiday1} dan {holiday2} untuk liburan {total} hari"
       }
     }
 };
