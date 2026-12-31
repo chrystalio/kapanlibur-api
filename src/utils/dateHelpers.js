@@ -20,6 +20,14 @@ const isWeekend = (date) => {
     return dayOfWeek === 0 || dayOfWeek === 6;
 }
 
+const getTodayWIB = () => {
+    const wibNow = new Date(Date.now() + WIB_OFFSET_MS);
+    const year = wibNow.getUTCFullYear();
+    const month = String(wibNow.getUTCMonth() + 1).padStart(2, '0');
+    const day = String(wibNow.getUTCDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+}
+
 const getDayName = (dateInput, lang = 'id') => {
     const date = typeof dateInput === 'string' ? parseDate(dateInput) : dateInput;
     return date.toLocaleDateString(lang, { timeZone: 'Asia/Jakarta', weekday: 'long' });
@@ -39,4 +47,4 @@ const parseDate = (dateString) => {
     return new Date(year, month - 1, day);
 }
 
-module.exports = { formatDate, isWeekend, getDayName, getDayNameIndonesian, daysBetween, parseDate };
+module.exports = { formatDate, isWeekend, getDayName, getDayNameIndonesian, daysBetween, parseDate, getTodayWIB };

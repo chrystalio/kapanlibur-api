@@ -198,8 +198,10 @@ GET /v1/holidays/suggestions
 
 Query Parameters:
 - `lang` - Language preference (`en` or `id`)
-- `year` - Year to analyze (defaults to current year)
+- `year` - Year to analyze (defaults to current year; falls back to next year when the current year has no upcoming suggestions)
 - `max_leave_days` - Maximum leave days to suggest (default: 5)
+
+Only suggestions whose period has not ended yet (WIB) are returned.
 
 **Example:**
 ```bash

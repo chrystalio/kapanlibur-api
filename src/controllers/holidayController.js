@@ -1,6 +1,7 @@
 const holidayService = require('../services/holidayService');
 const suggestionService = require('../services/suggestionService');
 const { tError, tMessage } = require('../utils/translator');
+const { getTodayWIB } = require('../utils/dateHelpers');
 
 /**
  * @swagger
@@ -232,7 +233,7 @@ const getCurrentHolidayController = (req, res) => {
  * /v1/holidays/suggestions:
  *   get:
  *     summary: Get leave suggestions
- *     description: Get optimized leave suggestions to maximize long weekends using holiday bridging. Supports bilingual responses.
+ *     description: Get optimized leave suggestions to maximize long weekends using holiday bridging. Only upcoming periods are returned. Supports bilingual responses.
  *     tags: [Holidays]
  *     parameters:
  *       - $ref: '#/components/parameters/Lang'
@@ -242,7 +243,7 @@ const getCurrentHolidayController = (req, res) => {
  *           type: integer
  *           minimum: 2000
  *           maximum: 2100
- *         description: Year to generate suggestions for (defaults to current year)
+ *         description: Year to generate suggestions for (defaults to current year, falls back to next year when the current year has no upcoming suggestions)
  *       - in: query
  *         name: max_leave_days
  *         schema:
@@ -306,8 +307,9 @@ const getSuggestionsController = (req, res) => {
     try {
         const { year, max_leave_days } = req.query;
         const lang = req.language || 'id';
+        const today = getTodayWIB();
 
-        const suggestionYear = year ? parseInt(year) : new Date().getFullYear();
+        let suggestionYear = year ? parseInt(year) : parseInt(today.slice(0, 4));
         const maxLeaveDays = max_leave_days ? parseInt(max_leave_days) : 5;
 
         if (isNaN(suggestionYear) || suggestionYear < 2000 || suggestionYear > 2100) {
@@ -324,7 +326,18 @@ const getSuggestionsController = (req, res) => {
             });
         }
 
-        const suggestions = suggestionService.generateSuggestions(suggestionYear, maxLeaveDays, lang);
+        const getUpcomingSuggestions = (targetYear) =>
+            suggestionService.generateSuggestions(targetYear, maxLeaveDays, lang)
+                .filter(s => s.period.end >= today);
+
+        let suggestions = getUpcomingSuggestions(suggestionYear);
+
+        // Default lookup during year end: roll over to next year when the
+        // current year has no upcoming suggestions left.
+        if (!year && suggestions.length === 0 && suggestionYear < 2100) {
+            suggestionYear += 1;
+            suggestions = getUpcomingSuggestions(suggestionYear);
+        }
 
         res.json({
             success: true,
