@@ -19,8 +19,14 @@ pipeline {
             steps {
                 script {
                     def dockerImage = docker.build("${IMAGE_NAME}:latest")
-                    docker.withRegistry('', 'docker-hub-creds') {
-                        dockerImage.push()
+                    withCredentials([usernamePassword(credentialsId: 'docker-hub-creds', usernameVariable: 'DOCKER_USER', passwordVariable: 'DOCKER_PASS')]) {
+                        sh '''
+                            export DOCKER_CONFIG="$(mktemp -d)"
+                            trap 'rm -rf "$DOCKER_CONFIG"' EXIT
+                            umask 077
+                            printf '{"auths":{"https://index.docker.io/v1/":{"auth":"%s"}}}' "$(printf '%s:%s' "$DOCKER_USER" "$DOCKER_PASS" | base64 -w0)" > "$DOCKER_CONFIG/config.json"
+                            docker push "${IMAGE_NAME}:latest"
+                        '''
                     }
                 }
             }
